@@ -52,7 +52,7 @@ export const properties: Property[] = [
     baths: 2,
     area: 1650,
     parking: 1,
-    price: 9800000,
+    price: 12000000,
     image: img(2),
     images: [img(2), img(1), img(3), img(5)],
     features: [
@@ -81,7 +81,7 @@ export const properties: Property[] = [
     baths: 4,
     area: 3400,
     parking: 3,
-    price: 35000000,
+    price: 27500000,
     image: img(3),
     images: [img(3), img(4), img(1), img(5)],
     features: [
@@ -111,7 +111,7 @@ export const properties: Property[] = [
     baths: 2,
     area: 1850,
     parking: 1,
-    price: 12000000,
+    price: 9800000,
     image: img(4),
     images: [img(4), img(3), img(5), img(1)],
     features: [
@@ -138,7 +138,7 @@ export const properties: Property[] = [
     baths: 4,
     area: 3800,
     parking: 2,
-    price: 28000000,
+    price: 34000000,
     image: img(5),
     images: [img(5), img(4), img(1), img(2)],
     features: [
