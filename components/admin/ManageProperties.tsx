@@ -7,13 +7,36 @@ import { usePropertiesStore } from "@/context/PropertiesContext";
 import { formatPrice } from "@/lib/utils";
 import { Property } from "@/types";
 import DeleteDialog from "./DeleteDialog";
+import PropertyFormModal from "./PropertyFormModal";
 
 export default function ManageProperties() {
-  const { properties, ready, deleteProperty, resetToSample } =
-    usePropertiesStore();
+  const {
+    properties,
+    ready,
+    addProperty,
+    updateProperty,
+    deleteProperty,
+    resetToSample,
+  } = usePropertiesStore();
+
   const [toDelete, setToDelete] = useState<Property | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
+  const [editing, setEditing] = useState<Property | null>(null);
 
   const count = properties.length;
+
+  function openAdd() {
+    setEditing(null);
+    setFormOpen(true);
+  }
+  function openEdit(p: Property) {
+    setEditing(p);
+    setFormOpen(true);
+  }
+  function closeForm() {
+    setFormOpen(false);
+    setEditing(null);
+  }
 
   return (
     <>
@@ -30,7 +53,7 @@ export default function ManageProperties() {
 
       <button
         type="button"
-        // TODO (next step): open the Add Property form
+        onClick={openAdd}
         className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-brand px-6 text-sm font-bold text-white shadow-lg shadow-blue-900/20 transition-colors hover:bg-brand-dark"
       >
         <Plus size={18} />
@@ -87,13 +110,18 @@ export default function ManageProperties() {
                   <span className="rounded-md bg-surface px-2 py-1 text-[11px] font-semibold text-gray-600">
                     {p.images.length} {p.images.length === 1 ? "photo" : "photos"}
                   </span>
+                  {p.video && (
+                    <span className="rounded-md bg-surface px-2 py-1 text-[11px] font-semibold text-gray-600">
+                      Video
+                    </span>
+                  )}
                 </div>
               </div>
 
               <div className="flex shrink-0 gap-2">
                 <button
                   type="button"
-                  // TODO (next step): open the Edit Property form
+                  onClick={() => openEdit(p)}
                   className="rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-bold text-gray-900 hover:bg-gray-50"
                 >
                   Edit
@@ -119,6 +147,19 @@ export default function ManageProperties() {
       >
         Reset sample data
       </button>
+
+      {formOpen && (
+        <PropertyFormModal
+          key={editing?.id ?? "new"}
+          property={editing}
+          onClose={closeForm}
+          onSave={(saved) => {
+            if (editing) updateProperty(saved);
+            else addProperty(saved);
+            closeForm();
+          }}
+        />
+      )}
 
       {toDelete && (
         <DeleteDialog
