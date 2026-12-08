@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HomeFinder
 
-## Getting Started
+A property listing website built with Next.js. Users can browse houses, apartments and villas, view full property details, save favourites, and manage their profile and notifications.
 
-First, run the development server:
+> Status: front-end UI is built with dummy data. Real login, database and admin pages are still to do.
+
+## Tech stack
+
+- Next.js (App Router) with TypeScript
+- Tailwind CSS v4
+- lucide-react and react-icons for icons
+
+## Getting started
+
+You need Node.js 20 or newer.
 
 ```bash
+git clone https://github.com/HariSharma7940/HomeFinder.git
+cd HomeFinder
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | What it is |
+|---|---|
+| `/login` | Login |
+| `/register` | Create account |
+| `/` | Dashboard with property search and list |
+| `/properties/[id]` | Property detail |
+| `/favourites` | Saved properties |
+| `/notifications` | Property alerts |
+| `/settings` | Profile summary, menu and logout |
+| `/settings/profile` | Edit profile |
+| `/settings/notifications` | Notification settings |
 
-## Learn More
+## Folder structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+├── (auth)/        login and register (no navbar)
+└── (main)/        pages that show the navbar
+components/
+├── forms/         LoginForm, RegisterForm, EditProfileForm
+├── layout/        Logo, Navbar
+├── notifications/ NotificationList
+├── property/      PropertyCard, PropertyList, PropertyGallery, ...
+├── settings/      NotificationSettings
+└── ui/            Button, Input, Toggle, PageHeader
+context/           FavouritesContext (saved hearts)
+data/              dummy data (properties, notifications, user)
+lib/               helpers (formatPrice)
+types/             TypeScript types
+public/images/     property photos (placeholders)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Working together
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Never push directly to `main`.
+2. Start every task from the latest `main`:
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b feature/short-task-name
+   ```
+3. Commit small and often, with a prefix: `feat:`, `fix:`, `style:`, `docs:`, `refactor:`.
+4. Push your branch and open a Pull Request on GitHub. Another person reviews it before it is merged.
+5. Tell the team before editing shared files: `types/index.ts`, `data/properties.ts`, `app/globals.css`, `components/layout/Navbar.tsx`, `app/(main)/layout.tsx`.
+6. Never commit secrets. Keep passwords and keys in `.env.local`, which is git-ignored.
+7. Run `npm run lint` before opening a Pull Request.
 
-## Deploy on Vercel
+## To do
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Admin pages: Manage Properties, Add, Edit, Delete
+- [ ] Real login and register (API and database)
+- [ ] Connect favourites and notifications to the backend
+- [ ] Real property photos and video
+- [ ] Real map for the property location
