@@ -24,6 +24,7 @@ export interface Property {
   nearby: string[];
   agent: Agent;
   isNew: boolean;
+  video?: string;
 }
 
 export interface AppNotification {
