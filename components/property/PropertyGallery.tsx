@@ -1,8 +1,9 @@
 "use client";
 
-import { useFavourites } from "@/context/FavouritesContext";
+import { useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
+import { useFavourites } from "@/context/FavouritesContext";
 
 type Props = {
   propertyId: string;

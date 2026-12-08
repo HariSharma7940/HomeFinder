@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,7 +11,7 @@ import { formatPrice } from "@/lib/utils";
 const card = "rounded-2xl border border-gray-200 bg-white p-6 shadow-sm";
 const heading = "text-lg font-bold text-gray-900";
 
-export default async function PropertyDetailPage({
+async function PropertyDetail({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -180,5 +181,27 @@ export default async function PropertyDetailPage({
         </aside>
       </div>
     </>
+  );
+}
+
+export default function PropertyDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="animate-pulse">
+          <div className="h-7 w-48 rounded bg-gray-200" />
+          <div className="mt-5 grid gap-8 lg:grid-cols-3">
+            <div className="aspect-[16/9] rounded-2xl bg-gray-200 lg:col-span-2" />
+            <div className="h-64 rounded-2xl bg-gray-200" />
+          </div>
+        </div>
+      }
+    >
+      <PropertyDetail params={params} />
+    </Suspense>
   );
 }
