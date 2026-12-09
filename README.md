@@ -12,7 +12,7 @@ A property listing website built with Next.js. Users can browse houses, apartmen
 
 ## Getting started
 
-You need Node.js 20 or newer.
+The version required is node.js 20 or newer
 
 ```bash
 git clone https://github.com/HariSharma7940/HomeFinder.git
